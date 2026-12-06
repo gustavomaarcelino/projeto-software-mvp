@@ -13,9 +13,20 @@ instance/
 # Pytest
 .pytest_cache/
 .coverage
+htmlcov/
+coverage.xml
 
 # Environment variables
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
 
 # IDE
 .vscode/
+
+# Operating System
+.DS_Store
+Thumbs.db
