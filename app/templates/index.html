@@ -12,6 +12,14 @@
 <header>
     <h1>DoeFácil</h1>
     <p>Conectando quem deseja doar a quem precisa receber.</p>
+
+    <button
+        type="button"
+        id="contrast-toggle"
+        aria-pressed="false"
+        aria-label="Ativar modo de alto contraste">
+        Ativar alto contraste
+    </button>
 </header>
 
 <main class="container">
@@ -63,6 +71,7 @@
                         <td>{{ doacao["validade"] }}</td>
                         <td>{{ doacao["doador"] }}</td>
                         <td>{{ doacao["status"] }}</td>
+
                         <td class="actions">
 
                             {% if doacao["status"] == "Disponível" %}
@@ -98,6 +107,27 @@
     </section>
 
 </main>
+
+<script>
+    const contrastButton = document.getElementById("contrast-toggle");
+
+    contrastButton.addEventListener("click", function () {
+        const enabled = document.body.classList.toggle("high-contrast");
+
+        contrastButton.setAttribute("aria-pressed", String(enabled));
+
+        contrastButton.textContent = enabled
+            ? "Desativar alto contraste"
+            : "Ativar alto contraste";
+
+        contrastButton.setAttribute(
+            "aria-label",
+            enabled
+                ? "Desativar modo de alto contraste"
+                : "Ativar modo de alto contraste"
+        );
+    });
+</script>
 
 </body>
 </html>

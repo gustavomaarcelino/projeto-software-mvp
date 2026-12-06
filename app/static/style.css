@@ -17,6 +17,16 @@ header {
     color: white;
 }
 
+header p {
+    margin-bottom: 20px;
+}
+
+#contrast-toggle {
+    background: #ffffff;
+    color: #14532d;
+    border: 2px solid #ffffff;
+}
+
 .container {
     max-width: 1100px;
     margin: 35px auto;
@@ -43,6 +53,8 @@ input {
     padding: 14px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
+    background: white;
+    color: #1e293b;
 }
 
 button {
@@ -57,6 +69,12 @@ button {
 
 button:hover {
     opacity: 0.85;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
 }
 
 .table-area {
@@ -94,6 +112,72 @@ th {
 .empty {
     text-align: center;
     padding: 30px;
+}
+
+/* Modo de alto contraste */
+
+body.high-contrast {
+    background: #000000;
+    color: #ffffff;
+}
+
+body.high-contrast header {
+    background: #000000;
+    color: #ffffff;
+    border-bottom: 3px solid #ffff00;
+}
+
+body.high-contrast .card {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: none;
+}
+
+body.high-contrast input {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+body.high-contrast input::placeholder {
+    color: #ffffff;
+    opacity: 1;
+}
+
+body.high-contrast input:focus-visible,
+body.high-contrast button:focus-visible {
+    outline: 3px solid #ffff00;
+    outline-offset: 4px;
+}
+
+body.high-contrast th {
+    background: #222222;
+    color: #ffff00;
+}
+
+body.high-contrast th,
+body.high-contrast td {
+    border-bottom: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+body.high-contrast button {
+    background: #ffff00;
+    color: #000000;
+    border: 2px solid #ffff00;
+}
+
+body.high-contrast #contrast-toggle {
+    background: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.high-contrast .status-btn,
+body.high-contrast .delete {
+    background: #ffff00;
+    color: #000000;
 }
 
 @media (max-width: 600px) {
