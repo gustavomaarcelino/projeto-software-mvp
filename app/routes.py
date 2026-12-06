@@ -3,6 +3,7 @@ from datetime import date
 
 from flask import (
     Blueprint,
+    Response,
     abort,
     redirect,
     render_template,
@@ -16,28 +17,29 @@ main = Blueprint("main", __name__)
 
 
 @main.route("/")
-def index():
+def index() -> str:
     """Display all registered donations."""
 
     db = get_db()
 
-    doacoes = db.execute(
+    donations = db.execute(
         "SELECT * FROM doacoes ORDER BY id DESC"
     ).fetchall()
 
     return render_template(
         "index.html",
-        doacoes=doacoes,
+        doacoes=donations,
         hoje=date.today().isoformat(),
     )
 
 
 @main.route("/cadastrar", methods=["POST"])
-def cadastrar():
+def cadastrar() -> Response:
+    """Register a new food donation."""
 
     alimento = request.form.get("alimento", "").strip()
     doador = request.form.get("doador", "").strip()
-    validade = request.form.get("validade", "")
+    validade = request.form.get("validade", "").strip()
 
     try:
         quantidade = int(request.form.get("quantidade", "0"))
@@ -68,7 +70,8 @@ def cadastrar():
 
 
 @main.route("/status/<int:doacao_id>", methods=["POST"])
-def atualizar_status(doacao_id: int):
+def atualizar_status(doacao_id: int) -> Response:
+    """Update a donation status to donated."""
 
     db = get_db()
 
@@ -90,7 +93,8 @@ def atualizar_status(doacao_id: int):
 
 
 @main.route("/excluir/<int:doacao_id>", methods=["POST"])
-def excluir(doacao_id: int):
+def excluir(doacao_id: int) -> Response:
+    """Delete a donation by its ID."""
 
     db = get_db()
 
