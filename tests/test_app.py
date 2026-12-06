@@ -95,3 +95,17 @@ def test_reject_invalid_quantity(client):
     )
 
     assert response.status_code == 400
+
+def test_reject_invalid_expiration_date(client):
+
+    response = client.post(
+        "/cadastrar",
+        data={
+            "alimento": "Arroz",
+            "quantidade": "10",
+            "validade": "data-invalida",
+            "doador": "Marcelino",
+        },
+    )
+
+    assert response.status_code == 400
