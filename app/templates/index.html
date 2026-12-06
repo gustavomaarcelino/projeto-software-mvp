@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeFácil | Doações de Alimentos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>DoeFácil</h1>
+    <p>Conectando quem deseja doar a quem precisa receber.</p>
+</header>
+
+<main class="container">
+
+    <section class="card">
+        <h2>Cadastrar nova doação</h2>
+
+        <form action="{{ url_for('main.cadastrar') }}" method="POST">
+
+            <input type="text" name="alimento"
+                   placeholder="Nome do alimento" required>
+
+            <input type="number" name="quantidade"
+                   placeholder="Quantidade (unidades)"
+                   min="1" required>
+
+            <input type="date" name="validade"
+                   min="{{ hoje }}" required>
+
+            <input type="text" name="doador"
+                   placeholder="Nome do doador" required>
+
+            <button type="submit">Cadastrar doação</button>
+
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Doações cadastradas</h2>
+
+        <div class="table-area">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alimento</th>
+                        <th>Quantidade</th>
+                        <th>Validade</th>
+                        <th>Doador</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for doacao in doacoes %}
+                    <tr>
+                        <td>{{ doacao["alimento"] }}</td>
+                        <td>{{ doacao["quantidade"] }}</td>
+                        <td>{{ doacao["validade"] }}</td>
+                        <td>{{ doacao["doador"] }}</td>
+                        <td>{{ doacao["status"] }}</td>
+                        <td class="actions">
+
+                            {% if doacao["status"] == "Disponível" %}
+                            <form method="POST"
+                                  action="{{ url_for('main.atualizar_status', doacao_id=doacao['id']) }}">
+                                <button type="submit" class="status-btn">
+                                    Doado
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{{ url_for('main.excluir', doacao_id=doacao['id']) }}"
+                                  onsubmit="return confirm('Deseja excluir esta doação?')">
+                                <button type="submit" class="delete">
+                                    Excluir
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Nenhuma doação cadastrada ainda.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
